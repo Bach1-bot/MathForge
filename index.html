@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MathForge</title>
+<style>body{font:18px system-ui;max-width:680px;margin:50px auto;padding:0 20px;background:#f4f6fb;color:#18243b}main{background:white;padding:24px;border-radius:16px}button,input{font:inherit;padding:10px;margin:6px 0}button{cursor:pointer}#feedback{min-height:2em}</style>
+<main><h1>MathForge</h1><p>Practice mathematics one exercise at a time.</p><h2 id="topic"></h2><p id="question"></p><label>Your answer <input id="answer" type="number" step="any"></label><br><button id="check">Check answer</button> <button id="hint">Show solution</button> <button id="next">Next exercise</button><p id="feedback" aria-live="polite"></p></main>
+<script>
+const exercises=[{topic:'Algebra',q:'Solve 2x + 6 = 14. What is x?',a:4,s:'Subtract 6 from both sides: 2x = 8. Divide by 2: x = 4.'},{topic:'Geometry',q:'A rectangle has length 7 and width 3. What is its area?',a:21,s:'Area = length × width = 7 × 3 = 21.'},{topic:'Algebra',q:'Solve 3x − 5 = 16. What is x?',a:7,s:'Add 5 to both sides: 3x = 21. Divide by 3: x = 7.'}];
+let i=0;const el=id=>document.getElementById(id);function show(){let e=exercises[i];el('topic').textContent=e.topic;el('question').textContent=e.q;el('answer').value='';el('feedback').textContent='';}el('check').onclick=()=>{let v=el('answer').value;el('feedback').textContent=v===''?'Enter an answer first.':Number(v)===exercises[i].a?'Correct!':'Not quite. Try again or view the solution.';};el('hint').onclick=()=>el('feedback').textContent=exercises[i].s;el('next').onclick=()=>{i=(i+1)%exercises.length;show();};show();
+</script></html>
